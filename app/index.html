@@ -491,5 +491,8 @@ $('surp').onclick=()=>{const el=$('surp'),[si,ci,j]=bilheteDoDia();const st=stor
  setTimeout(()=>{const n=(st.mes===mes?st.n:0)||0;store.set('pc_surp',{d:hoje,mes,n:n+1});abrirFixo(si,ci,j);renderSurp()},750)};
 $('fechar').addEventListener('click',()=>$('ov').classList.remove('surpresa'));
 renderSurp();
+
+// pedir armazenamento persistente
+try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist().catch(()=>{})}).catch(()=>{})}}catch(e){}
 </script></body>
 </html>
