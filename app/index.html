@@ -205,7 +205,7 @@ html.dark .ouvir-bt{border-color:#3a2f25}html.dark .ouvir-bt.on{color:#1b150f}
 .surp.aberto .bt{background:var(--brown);color:#fff}
 .surp.aberto img{height:52px}
 html.dark .surp.aberto .bt{color:#1b150f}
-.ov.surpresa #outro{display:none}
+#outro{display:none!important}
 .surp small.volte{font-weight:600;color:var(--brown);margin-top:2px}
 .ov.surpresa .lab:after{content:" · bilhete de hoje";opacity:.85;text-transform:none;letter-spacing:0;font-weight:500}
 </style>
@@ -342,7 +342,7 @@ function renderGrid(){const s=SECS[secAtual];$('sec-t').textContent=secAtual===0
 // bilhete
 let atual=null;
 function sortear(si,ci){const c=SECS[si].cats[ci];const key='pc_vis_'+SECS[si].id+'_'+ci;let vist=store.get(key,[]);let pool=c.v.map((_,j)=>j).filter(j=>!vist.includes(j));
- if(!pool.length){pool=c.v.map((_,j)=>j);vist=[]}const j=pool[Math.floor(Math.random()*pool.length)];vist.push(j);store.set(key,vist);return j}
+ if(!pool.length){const ult=vist[vist.length-1];pool=c.v.map((_,j)=>j).filter(j=>j!==ult||c.v.length<2);vist=[]}const j=pool[Math.floor(Math.random()*pool.length)];vist.push(j);store.set(key,vist);return j}
 function abrir(si,ci){const s=SECS[si],c=s.cats[ci],j=sortear(si,ci);atual={si,ci,j};
  $('ov').style.background=`linear-gradient(160deg,${c.cor},${shade(c.cor,.72)})`;$('ov-lab').textContent=(c.e||s.e)+' '+c.n;
  $('bil-l').textContent=c.lab;$('bil-l').style.color=shade(c.cor,.62);$('bil-t').textContent=c.v[j][0];$('bil-r').textContent=c.v[j][1]||'🙏';
