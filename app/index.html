@@ -367,7 +367,7 @@ function renderMenu(){$('menu').innerHTML='';SECS.forEach((s,i)=>{const b=docume
 function renderGrid(){const s=SECS[secAtual];$('sec-t').innerHTML=secAtual===0?'Como você está se sentindo agora?':IC(SECI[s.id]||'heart','sec-ic')+' '+(s.id==='oracoes'?'Orações':'Pote '+(s.id==='kids'?'Kids':s.id==='familia'?'da Família':s.id==='gratidao'?'da Gratidão':s.id==='virtuosa'?'da Mulher Virtuosa':s.id==='consolo'?'do Consolo':s.id==='salmos'?'dos Salmos':s.id==='natal'?'de Natal':'da '+s.t)).replace(/&/g,'&amp;');
  $('sec-s').textContent=secAtual===0?'':s.sub;$('sec-s').style.display=secAtual===0?'none':'block';
  const g=$('grid');g.innerHTML='';s.cats.forEach((c,ci)=>{const b=document.createElement('button');b.className='sent'+(secAtual?' small':'');
-  b.style.background=`linear-gradient(145deg,${c.cor},${shade(c.cor,.8)})`;b.innerHTML=`<i>${c.e?IC('heart'):''}</i><b>${esc(c.pre)}</b><strong>${esc(c.n)}</strong>`;b.onclick=()=>abrir(secAtual,ci);g.appendChild(b)})}
+  b.style.background=`linear-gradient(145deg,${c.cor},${shade(c.cor,.8)})`;b.innerHTML=`<b>${esc(c.pre)}</b><strong>${esc(c.n)}</strong>`;b.onclick=()=>abrir(secAtual,ci);g.appendChild(b)})}
 
 // bilhete
 let atual=null;
