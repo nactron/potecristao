@@ -207,7 +207,7 @@ html.dark .ouvir-bt{border-color:#3a2f25}html.dark .ouvir-bt.on{color:#1b150f}
 html.dark .surp.aberto .bt{color:#1b150f}
 #outro{display:none!important}
 .surp small.volte{font-weight:600;color:var(--brown);margin-top:2px}
-.ov.surpresa .lab:after{content:" · bilhete de hoje";opacity:.85;text-transform:none;letter-spacing:0;font-weight:500}
+
 
 .pf input.pf-rec{margin-top:10px}
 #pf-rec::placeholder{opacity:.4!important}
@@ -481,7 +481,7 @@ function hojeStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth
 function bilheteDoDia(){const all=[];SECS.forEach((s,si)=>{if(s.id==='oracoes')return;s.cats.forEach((c,ci)=>c.v.forEach((v,j)=>all.push([si,ci,j])))});
  let h=2166136261;for(const ch of hojeStr()+(store.get('pc_nome','')||''))h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;return all[h%all.length]}
 function abrirFixo(si,ci,j){const s=SECS[si],c=s.cats[ci];atual={si,ci,j};
- $('ov').style.background=`linear-gradient(160deg,${c.cor},${shade(c.cor,.72)})`;$('ov-lab').textContent=(c.e||s.e)+' '+c.n;
+ $('ov').style.background=`linear-gradient(160deg,${c.cor},${shade(c.cor,.72)})`;$('ov-lab').textContent='Bilhete de hoje';
  $('bil-l').textContent=c.lab;$('bil-l').style.color=shade(c.cor,.62);$('bil-t').textContent=c.v[j][0];$('bil-r').textContent=c.v[j][1]||'🙏';
  const b=$('bil');b.style.animation='none';b.offsetHeight;b.style.animation='';$('ov').classList.add('on','surpresa');marcaFav()}
 function renderSurp(){const st=store.get('pc_surp',{}),hoje=hojeStr(),mes=hoje.slice(0,7),n=(st.mes===mes?st.n:0)||0,el=$('surp');
