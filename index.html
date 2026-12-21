@@ -238,7 +238,7 @@ details{border-bottom:1px solid #eee2d2;padding:14px 4px}summary{font-weight:700
 .bil.fechado q{font:800 clamp(11px,3.5vw,22px)/1.3 Poppins,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff;text-shadow:0 1px 2px rgba(90,55,20,.25);margin:0;text-align:center;white-space:nowrap}.bil.abre{animation:abre .45s cubic-bezier(.22,.9,.32,1)}@keyframes abre{0%{transform:scale(.94) rotate(-1.5deg);opacity:.3}100%{transform:none;opacity:1}}
 .sentir-h em{font-style:normal;color:var(--m2)}
 #sentir{position:relative}.sentir{padding-top:34px}.toque{position:absolute;left:50%;top:14px;z-index:5;transform:translate(-50%,-16px);opacity:0;pointer-events:none;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px rgba(59,42,27,.18);color:#3b2a1b;font-weight:600;font-size:14.5px;padding:11px 20px;border-radius:999px;white-space:nowrap;max-width:calc(100vw - 28px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.9,.32,1)}
-.toque.on{opacity:1;transform:translate(-50%,0)}
+.toque.on{opacity:1;transform:translate(-50%,0)}.escuro{position:absolute;inset:0;z-index:3;background:rgba(20,12,6,.62);opacity:0;pointer-events:none;transition:opacity .5s ease}#sentir.dim .escuro{opacity:1;pointer-events:auto}#sentir.dim #cores{position:relative;z-index:4}#sentir.dim .toque{background:rgba(255,255,255,.9)}#sentir.dim #cores button{animation:pulsa 1.1s ease-in-out infinite;opacity:1}@keyframes pulsa{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.0)}50%{transform:scale(1.05);box-shadow:0 0 0 4px rgba(255,255,255,.55)}}
 @media(max-width:600px){.toque{font-size:13px;padding:10px 16px}}
 </style>
 </head><body>
@@ -314,7 +314,7 @@ details{border-bottom:1px solid #eee2d2;padding:14px 4px}summary{font-weight:700
  <p class="sentir-p">Bateu a ansiedade? Tira um bilhete verde. Tristeza? Azul. Solidão? Azul-claro. São <b>60 versículos em cada cor</b>, escolhidos pra falar exatamente com o que você está sentindo.</p>
  <div class="cores" id="cores" role="group" aria-label="Escolha um sentimento"></div>
  <div class="bil" id="bil" aria-live="polite"><small id="b-h"></small><q id="b-q"></q><cite id="b-c"></cite></div>
-</div><div class="toque" id="toque" role="status" aria-live="polite" aria-hidden="true">👆 Toque na cor do que você está sentindo</div></section>
+</div><div class="escuro" id="escuro" aria-hidden="true"></div><div class="toque" id="toque" role="status" aria-live="polite" aria-hidden="true">👆 Toque na cor do que você está sentindo</div></section>
 
 
 
@@ -445,9 +445,9 @@ function show(){if(stopped)return;var c=pick();nameEl.textContent=c[0];cityEl.te
 function hide(){pop.classList.remove('on');pop.setAttribute('aria-hidden','true');later(show,6500)}
 document.getElementById('saleX').addEventListener('click',function(){stopped=true;timers.forEach(clearTimeout);pop.classList.remove('on');pop.setAttribute('aria-hidden','true')});
 later(show,2000);})();</script><script>(function(){var sec=document.getElementById('sentir'),t=document.getElementById('toque');if(!sec||!t)return;var done=false;
-function hide(){t.classList.remove('on');t.setAttribute('aria-hidden','true')}
-function fire(){if(done)return;done=true;setTimeout(function(){t.classList.add('on');t.setAttribute('aria-hidden','false');setTimeout(hide,4500)},1000)}
+function hide(){t.classList.remove('on');t.setAttribute('aria-hidden','true');sec.classList.remove('dim')}
+function fire(){if(done)return;done=true;setTimeout(function(){sec.classList.add('dim');t.classList.add('on');t.setAttribute('aria-hidden','false');setTimeout(hide,4500)},1000)}
 function chk(){if(done)return;var r=sec.getBoundingClientRect(),h=window.innerHeight||document.documentElement.clientHeight;if(r.top<h*0.8&&r.bottom>h*0.2)fire()}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fire();io.disconnect()}})},{threshold:.25});io.observe(sec)}
 addEventListener('scroll',chk,{passive:true});document.addEventListener('scroll',chk,{passive:true,capture:true});setInterval(chk,700);chk();
-document.getElementById('cores').addEventListener('click',hide)})();</script></body></html>
+document.getElementById('cores').addEventListener('click',hide);document.addEventListener('click',function(){if(sec.classList.contains('dim'))hide()});document.addEventListener('touchstart',function(){if(sec.classList.contains('dim'))hide()},{passive:true})})();</script></body></html>
