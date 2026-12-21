@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Pote Cristão</title>
 <meta name="theme-color" content="#8a5a2b">
 <meta name="color-scheme" content="light">
@@ -124,7 +124,7 @@ input::placeholder{color:#a8957f!important;-webkit-text-fill-color:#a8957f!impor
 .lem .g{background:#4285f4;color:#fff}.lem .a{background:#3a2a1c;color:#fff}
 .dia{cursor:pointer}.dia .mais{display:block;font-size:12.5px;color:var(--brown);font-weight:600;margin-top:8px}
 
-</style>
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}*{-webkit-tap-highlight-color:transparent}</style>
 </head>
 <body>
 <div class="app">
@@ -308,5 +308,5 @@ checkGate();
 if(liberado())pedePerfil();
 
 </script>
-</body>
+<script>(function(){['gesturestart','gesturechange','gestureend'].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault()},{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});var t=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-t<300&&!(e.target.closest&&e.target.closest('input,textarea,select')))e.preventDefault();t=n},{passive:false})})();</script></body>
 </html>
