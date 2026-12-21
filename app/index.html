@@ -332,7 +332,35 @@ $('outro').onclick=()=>abrir(atual.si,atual.ci);
 function favKey(){return SECS[atual.si].id+':'+atual.ci+':'+atual.j}
 function marcaFav(){$('favbtn').textContent=store.get('pc_favs2',[]).includes(favKey())?'❤️':'🤍'}
 $('favbtn').onclick=()=>{let f=store.get('pc_favs2',[]);const k=favKey();if(f.includes(k)){f=f.filter(x=>x!==k);toast('Removido dos favoritos')}else{f.unshift(k);toast('Salvo nos favoritos ❤️')}store.set('pc_favs2',f);marcaFav()};
+async function imgBilhete(){const c=SECS[atual.si].cats[atual.ci],sec=SECS[atual.si],v=c.v[atual.j];
+ try{await Promise.all([document.fonts.load('italic 500 64px Lora'),document.fonts.load('600 40px Poppins'),document.fonts.load('700 40px Poppins')])}catch(e){}
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const g=x.createLinearGradient(0,0,W*.6,H);g.addColorStop(0,c.cor);g.addColorStop(1,shade(c.cor,.72));x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.arc(W*.9,H*.1,260,0,7);x.fill();x.beginPath();x.arc(W*.05,H*.92,300,0,7);x.fill();
+ // texto
+ x.font='italic 500 64px Lora';const maxW=W-260,words=v[0].split(' '),lines=[];let ln='';
+ for(const w of words){const t=ln?ln+' '+w:w;if(x.measureText(t).width>maxW&&ln){lines.push(ln);ln=w}else ln=t}if(ln)lines.push(ln);
+ const lh=88,txtH=lines.length*lh,pH=Math.max(640,txtH+420),pW=W-120,px=60,py=(H-pH)/2+30;
+ // rótulo acima
+ x.fillStyle='#fff';x.font='600 38px Poppins';x.textAlign='center';x.fillText(((c.e||sec.e)+' '+c.n).toUpperCase(),W/2,py-60);
+ // papel rasgado
+ x.save();x.shadowColor='rgba(0,0,0,.28)';x.shadowBlur=50;x.shadowOffsetY=24;x.fillStyle='#fbf6ea';x.beginPath();
+ const n=26,amp=16;x.moveTo(px,py+amp);for(let k=0;k<=n;k++)x.lineTo(px+pW*k/n,py+(k%2?0:amp)+(k%3?4:0));
+ for(let k=0;k<=n;k++)x.lineTo(px+pW-(k%2?0:amp*.6),py+pH*k/n);
+ for(let k=n;k>=0;k--)x.lineTo(px+pW*k/n,py+pH-(k%2?0:amp)-(k%3?4:0));
+ for(let k=n;k>=0;k--)x.lineTo(px+(k%2?0:amp*.6),py+pH*k/n);x.closePath();x.fill();x.restore();
+ let y=py+120;x.fillStyle=shade(c.cor,.62);x.font='600 30px Poppins';x.fillText(c.lab.toUpperCase(),W/2,y);
+ x.fillRect(W/2-34,y+26,68,4);y+=130;x.fillStyle='#2f2418';x.font='italic 500 64px Lora';
+ lines.forEach((l,k)=>x.fillText(l,W/2,y+k*lh));y+=txtH+50;
+ x.fillStyle='#7a6650';x.font='600 36px Poppins';x.fillText(v[1]||'🙏',W/2,y);
+ // rodapé
+ x.fillStyle='#fff';x.font='700 42px Poppins';x.fillText('🫙 Pote Cristão',W/2,H-150);
+ return await new Promise(r=>cv.toBlob(r,'image/png'))}
 $('share').onclick=async()=>{const c=SECS[atual.si].cats[atual.ci];const v=c.v[atual.j];const t=`"${v[0]}"${v[1]?' — '+v[1]:''}\n\n🫙 Pote Cristão`;
+ toast('Preparando imagem...');
+ try{const b=await imgBilhete();const f=new File([b],'bilhete-pote-cristao.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
+  const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='bilhete-pote-cristao.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Imagem salva 📥');return}catch(e){}
  if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else{try{await navigator.clipboard.writeText(t);toast('Copiado')}catch(e){}}};
 
 // favoritos
