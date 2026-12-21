@@ -208,11 +208,14 @@ html.dark .surp.aberto .bt{color:#1b150f}
 #outro{display:none!important}
 .surp small.volte{font-weight:600;color:var(--brown);margin-top:2px}
 .ov.surpresa .lab:after{content:" · bilhete de hoje";opacity:.85;text-transform:none;letter-spacing:0;font-weight:500}
+
+.pf input.pf-rec{margin-top:10px}
+#hrec{word-break:break-word}#hrec.vazio-rec{font-style:italic;opacity:.8}
 </style>
 </head>
 <body>
 <div class="app">
- <header id="hdr"><img id="hfoto" src="icon-192.png" alt=""><div class="hd-t"><h1 id="hnome">Pote Cristão</h1><p>Um versículo pra cada sentimento <span class="edit">✏️</span></p></div><button class="tema" id="tema" type="button" aria-label="Modo escuro"><span>🌙</span></button></header>
+ <header id="hdr"><img id="hfoto" src="icon-192.png" alt=""><div class="hd-t"><h1 id="hnome">Pote Cristão</h1><p><span id="hrec">Recado</span> <span class="edit">✏️</span></p></div><button class="tema" id="tema" type="button" aria-label="Modo escuro"><span>🌙</span></button></header>
 
  <section class="view on" id="v-inicio">
   <div class="surp" id="surp"></div>
@@ -277,10 +280,11 @@ html.dark .surp.aberto .bt{color:#1b150f}
  <div class="err" id="err"></div>
 </div></div>
 <div class="pf" id="pf"><div class="pf-in">
- <h3 id="pf-tit">Como você se chama?</h3><p>Seu pote fica com o seu nome e a sua foto.</p>
+ <h3 id="pf-tit">Como você se chama?</h3><p>Seu pote fica com o seu nome, sua foto e seu recado.</p>
  <div class="pf-foto" id="pf-foto">🙂</div><small>Toque para escolher sua foto</small>
  <input type="file" id="pf-file" accept="image/*" hidden>
  <input type="text" id="pf-nome" placeholder="Seu nome" maxlength="24" autocomplete="given-name">
+ <input type="text" id="pf-rec" class="pf-rec" placeholder="Seu recado (ex.: Deus é fiel 🙏)" maxlength="60" autocomplete="off">
  <button class="ok" id="pf-ok">Salvar</button>
  <button class="dep" id="pf-dep">Agora não</button>
 </div></div>
@@ -408,9 +412,9 @@ renderMenu();renderGrid();
 // perfil
 let fotoTmp=null;
 function aplicaPerfil(){const n=store.get('pc_nome','');const f=store.get('pc_foto','');
- $('hnome').textContent=n?('Olá, '+n+' 👋'):'Pote Cristão';$('hfoto').src=f||'icon-192.png'}
+ $('hnome').textContent=n?('Olá, '+n+' 👋'):'Pote Cristão';const rc=store.get('pc_recado','');$('hrec').textContent=rc||'Recado';$('hrec').classList.toggle('vazio-rec',!rc);$('hfoto').src=f||'icon-192.png'}
 function abrePerfil(primeira){const n=store.get('pc_nome','');const f=store.get('pc_foto','');fotoTmp=f||null;
- $('pf-nome').value=n;$('pf-tit').textContent=primeira?'Como você se chama?':'Seu perfil';
+ $('pf-nome').value=n;$('pf-rec').value=store.get('pc_recado','');$('pf-tit').textContent=primeira?'Como você se chama?':'Seu perfil';
  const pe=$('pf-foto');if(f){pe.style.backgroundImage='url('+f+')';pe.textContent=''}else{pe.style.backgroundImage='';pe.textContent='🙂'}
  $('pf').classList.add('on')}
 $('hdr').onclick=()=>abrePerfil(false);
@@ -419,7 +423,7 @@ $('pf-file').onchange=e=>{const file=e.target.files[0];if(!file)return;const r=n
  r.onload=()=>{const img=new Image();img.onload=()=>{const S=256,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');
   const m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S,S);
   fotoTmp=c.toDataURL('image/jpeg',.82);const pe=$('pf-foto');pe.style.backgroundImage='url('+fotoTmp+')';pe.textContent=''};img.src=r.result};r.readAsDataURL(file)};
-$('pf-ok').onclick=()=>{const n=$('pf-nome').value.trim();store.set('pc_nome',n);if(fotoTmp)store.set('pc_foto',fotoTmp);store.set('pc_perfil',1);
+$('pf-ok').onclick=()=>{const n=$('pf-nome').value.trim();store.set('pc_nome',n);store.set('pc_recado',$('pf-rec').value.trim());if(fotoTmp)store.set('pc_foto',fotoTmp);store.set('pc_perfil',1);
  aplicaPerfil();$('pf').classList.remove('on');if(n)toast('Bem-vinda, '+n+'! 💛')};
 $('pf-dep').onclick=()=>{store.set('pc_perfil',1);$('pf').classList.remove('on')};
 $('pf').onclick=e=>{if(e.target.id==='pf')$('pf').classList.remove('on')};
