@@ -12,6 +12,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/app/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>try{if(JSON.parse(localStorage.getItem("pc_tema"))==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -20,12 +23,16 @@
 html,body{height:100%}
 body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100%;
  background-image:radial-gradient(circle at 20% 0%,#fff6e8 0,transparent 55%),radial-gradient(circle at 100% 100%,#f0e2cc 0,transparent 50%)}
-.app{max-width:480px;margin:0 auto;min-height:100vh;padding:18px 18px calc(92px + env(safe-area-inset-bottom));position:relative}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding:calc(18px + env(safe-area-inset-top)) 18px calc(92px + env(safe-area-inset-bottom));position:relative}
+.topo{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:rgba(138,90,43,.94);z-index:15;pointer-events:none}
+html.dark .topo{background:rgba(18,14,10,.94)}
 header{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
 header img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 header h1{font-size:19px;font-weight:700;line-height:1.1}
 header p{font-size:12.5px;color:var(--muted)}
-header{cursor:pointer}header .edit{margin-left:auto;font-size:15px;opacity:.55}
+header{cursor:pointer;position:relative}header .hd-t{flex:1;min-width:0;padding-right:46px}header .edit{font-size:12px;opacity:.7;margin-left:2px;display:inline-block}
+.tema{position:absolute;right:0;top:-4px;width:38px;height:38px;border-radius:50%;border:1.5px solid #e4d3bb;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;box-shadow:0 2px 8px rgba(138,90,43,.12);padding:0;transition:transform .2s}
+.tema:active{transform:scale(.9) rotate(-20deg)}
 .pf{position:fixed;inset:0;z-index:25;background:rgba(58,42,28,.45);display:none;align-items:flex-end;justify-content:center}
 .pf.on{display:flex}
 .pf-in{background:var(--bg);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:24px 22px calc(26px + env(safe-area-inset-bottom));text-align:center;animation:sobe .3s ease}
@@ -154,11 +161,35 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjus
 .hs-nav{display:flex;gap:10px}.hs-nav button{flex:1;border:0;border-radius:14px;padding:13px;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .hs-nav .a{background:#efe3d2;color:var(--brown)}.hs-nav .p{background:var(--brown);color:#fff}.hs-nav button:disabled{opacity:.4}
 nav button{padding:4px 8px}
+
+/* modo escuro */
+html.dark{--bg:#17130f;--ink:#f2e8da;--muted:#a8957f;--brown:#d9a771;--card:#241d17;color-scheme:dark}
+html.dark body{background-image:radial-gradient(circle at 20% 0%,#2a2119 0,transparent 55%),radial-gradient(circle at 100% 100%,#221a13 0,transparent 50%)}
+html.dark .tema{border-color:#3a2f25;box-shadow:none}
+html.dark .chip{background:#241d17;border-color:#3a2f25}
+html.dark .chip.on{background:var(--brown);border-color:var(--brown)}
+html.dark .chip.on,html.dark .pf button.ok,html.dark .gate button,html.dark .hs-nav .p,html.dark .hs-pags button.on{color:#1b150f}
+html.dark .dia,html.dark .dv,html.dark .fav,html.dark .hs-it,html.dark .hs-card{box-shadow:0 6px 22px rgba(0,0,0,.35)}
+html.dark .dv .or{background:#2f261e}
+html.dark .dv-nav button{background:#241d17;border-color:#3a2f25}
+html.dark .lem{background:#241d17;box-shadow:none}
+html.dark .lem .a{background:#f2e8da;color:#1b150f}
+html.dark .lem input[type=time]{border-color:#3a2f25}
+html.dark input{color:#f2e8da!important;-webkit-text-fill-color:#f2e8da!important;background:#2f261e!important;color-scheme:dark;border-color:#3a2f25!important}
+html.dark input::placeholder{color:#8f7d69!important;-webkit-text-fill-color:#8f7d69!important}
+html.dark .inst{background:#241d17;border-color:#3a2f25}
+html.dark nav{background:rgba(23,19,15,.96);border-top-color:#2e251d}
+html.dark .hs-it .em{background:#2f261e}
+html.dark .hs-bar,html.dark .hs-nav .a{background:#2f261e}
+html.dark .hs-pags button{background:#241d17;border-color:#3a2f25}
+html.dark .pf-foto{border-color:#241d17;background-color:#2f261e}
+html.dark .toast{background:#f2e8da;color:#1b150f}
 </style>
 </head>
 <body>
+<div class="topo"></div>
 <div class="app">
- <header id="hdr"><img id="hfoto" src="icon-192.png" alt=""><div><h1 id="hnome">Pote Cristão</h1><p>Um versículo pra cada sentimento</p></div><span class="edit">✏️</span></header>
+ <header id="hdr"><img id="hfoto" src="icon-192.png" alt=""><div class="hd-t"><h1 id="hnome">Pote Cristão</h1><p>Um versículo pra cada sentimento <span class="edit">✏️</span></p></div><button class="tema" id="tema" type="button" aria-label="Modo escuro"><span>🌙</span></button></header>
 
  <section class="view on" id="v-inicio">
   <div class="menu" id="menu"></div>
@@ -361,5 +392,10 @@ function renderHistPg(){const h=HIST[hsCur],pg=h.p[hsPg],n=h.p.length;
 $('hs-prev').onclick=()=>{if(hsPg>0){hsPg--;renderHistPg()}};
 $('hs-next').onclick=()=>{const n=HIST[hsCur].p.length;if(hsPg<n-1){hsPg++;renderHistPg()}else{toast('🙏 História concluída!');renderHistList()}};
 $('hs-back').onclick=renderHistList;
+
+// tema claro/escuro
+function aplicaTema(t){const d=t==='dark';document.documentElement.classList.toggle('dark',d);$('tema').querySelector('span').textContent=d?'☀️':'🌙';$('tema').setAttribute('aria-label',d?'Modo claro':'Modo escuro');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#17130f':'#8a5a2b';const c=document.querySelector('meta[name=color-scheme]');if(c)c.content=d?'dark':'light'}
+aplicaTema(store.get('pc_tema','light'));
+$('tema').onclick=e=>{e.stopPropagation();const t=document.documentElement.classList.contains('dark')?'light':'dark';store.set('pc_tema',t);aplicaTema(t);toast(t==='dark'?'🌙 Modo escuro':'☀️ Modo claro')};
 </script></body>
 </html>
