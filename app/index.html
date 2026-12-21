@@ -483,7 +483,7 @@ function abrirFixo(si,ci,j){const s=SECS[si],c=s.cats[ci];atual={si,ci,j};
 function renderSurp(){const st=store.get('pc_surp',{}),hoje=hojeStr(),mes=hoje.slice(0,7),n=(st.mes===mes?st.n:0)||0,el=$('surp');
  const aberto=st.d===hoje;let volta=false;if(st.d&&!aberto){volta=(new Date(hoje)-new Date(st.d))/864e5>=3}
  el.className='surp '+(aberto?'aberto':'fechado');
- el.innerHTML=aberto?`<img src="${SURP_JAR}" alt=""><div><b>✓ Você já abriu o bilhete de hoje 💛</b><small>${n} ${n===1?'bilhete aberto':'bilhetes abertos'} este mês</small><small class="volte">Volte amanhã! 🙏</small></div><span class="bt">Ver de novo</span>`
+ el.innerHTML=aberto?`<img src="${SURP_JAR}" alt=""><div><b>✓ Você já abriu o bilhete de hoje 💛</b><small>${n} ${n===1?'bilhete aberto':'bilhetes abertos'} este mês</small><small class="volte">Volte amanhã!</small></div><span class="bt">Ver de novo</span>`
   :`<img src="${SURP_JAR}" alt=""><div><b>${volta?'Que bom te ver de volta 🤍':'Seu bilhete de hoje está esperando'}</b><small>Toque pra abrir a surpresa de Deus pra você</small></div><span class="bt">Abrir</span>`}
 $('surp').onclick=()=>{const el=$('surp'),[si,ci,j]=bilheteDoDia();const st=store.get('pc_surp',{}),hoje=hojeStr(),mes=hoje.slice(0,7);
  if(st.d===hoje){abrirFixo(si,ci,j);return}
