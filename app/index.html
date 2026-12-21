@@ -354,7 +354,7 @@ async function imgBilhete(){const c=SECS[atual.si].cats[atual.ci],sec=SECS[atual
  lines.forEach((l,k)=>x.fillText(l,W/2,y+k*lh));y+=txtH+50;
  x.fillStyle='#7a6650';x.font='600 36px Poppins';x.fillText(v[1]||'🙏',W/2,y);
  // rodapé
- x.fillStyle='#fff';x.font='700 42px Poppins';x.fillText('🫙 Pote Cristão',W/2,H-150);
+ x.fillStyle='#fff';x.font='700 42px Poppins';x.fillText('🫙 Pote Cristão',W/2,H-170);x.globalAlpha=.85;x.font='500 34px Poppins';x.fillText('@potecristao',W/2,H-115);x.globalAlpha=1;
  return await new Promise(r=>cv.toBlob(r,'image/png'))}
 $('share').onclick=async()=>{const c=SECS[atual.si].cats[atual.ci];const v=c.v[atual.j];const t=`"${v[0]}"${v[1]?' — '+v[1]:''}\n\n🫙 Pote Cristão`;
  toast('Preparando imagem...');
