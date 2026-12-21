@@ -212,6 +212,10 @@ html.dark .surp.aberto .bt{color:#1b150f}
 .pf input.pf-rec{margin-top:10px}
 #pf-rec::placeholder{opacity:.4!important}
 #hrec{word-break:break-word}#hrec.vazio-rec{font-style:italic;opacity:.8}
+
+.pf-vlab{display:block;text-align:left;font-size:12.5px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+.pf-voz{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid #dcc9ae;background:#fff;color:#2f2418;font-family:inherit;font-size:15px;-webkit-appearance:none;appearance:none}
+html.dark .pf-voz{background:#2f261e;color:#f2e8da;border-color:#3a2f25}
 </style>
 </head>
 <body>
@@ -286,6 +290,8 @@ html.dark .surp.aberto .bt{color:#1b150f}
  <input type="file" id="pf-file" accept="image/*" hidden>
  <input type="text" id="pf-nome" placeholder="Seu nome" maxlength="24" autocomplete="given-name">
  <input type="text" id="pf-rec" class="pf-rec" placeholder="O que você está pensando?" maxlength="60" autocomplete="off">
+ <label class="pf-vlab" for="pf-voz">🔊 Voz da leitura</label>
+ <select id="pf-voz" class="pf-voz"></select>
  <button class="ok" id="pf-ok">Salvar</button>
  <button class="dep" id="pf-dep">Agora não</button>
 </div></div>
@@ -429,6 +435,7 @@ $('pf-ok').onclick=()=>{const n=$('pf-nome').value.trim();store.set('pc_nome',n)
 $('pf-dep').onclick=()=>{store.set('pc_perfil',1);$('pf').classList.remove('on')};
 $('pf').onclick=e=>{if(e.target.id==='pf')$('pf').classList.remove('on')};
 function pedePerfil(){if(!store.get('pc_perfil',0))abrePerfil(true)}
+
 aplicaPerfil();
 checkGate();
 if(liberado())pedePerfil();
@@ -460,13 +467,13 @@ $('tema').onclick=e=>{e.stopPropagation();const t=document.documentElement.class
 
 // ouvir (voz do celular)
 const SS=window.speechSynthesis;let vozBR=null,vozMasc=false,falandoBt=null;
-function pegaVoz(){if(!SS)return;const v=SS.getVoices().filter(x=>/^pt(-|_)?BR/i.test(x.lang)||/portugu[eê]s.*brasil/i.test(x.name));const mas=v.find(x=>/felipe/i.test(x.name))||v.find(x=>/antonio|ant[oô]nio|daniel|humberto|donato|valerio|fabio|julio|nicolau/i.test(x.name))||v.find(x=>/\bmale\b|masculin/i.test(x.name))||v.find(x=>/reed|grandpa|vov[oô]|rocko|eddy/i.test(x.name));vozMasc=!!mas;vozBR=mas||v.find(x=>/google/i.test(x.name))||v[0]||SS.getVoices().find(x=>/^pt/i.test(x.lang))||null}
+function pegaVoz(){if(!SS)return;const v=SS.getVoices().filter(x=>/^pt(-|_)?BR/i.test(x.lang)||/portugu[eê]s.*brasil/i.test(x.name));const mas=v.find(x=>/felipe/i.test(x.name))||v.find(x=>/antonio|ant[oô]nio|daniel|humberto|donato|valerio|fabio|julio|nicolau/i.test(x.name))||v.find(x=>/\bmale\b|masculin/i.test(x.name))||v.find(x=>/reed|grandpa|vov[oô]|rocko|eddy/i.test(x.name));const esc_=store.get('pc_voz','');const sel=esc_&&SS.getVoices().find(x=>x.name===esc_);vozMasc=sel?/felipe|daniel|antonio|ant[oô]nio|humberto|donato|fabio|julio|reed|grandpa|rocko|eddy|male|masculin/i.test(sel.name):!!mas;vozBR=sel||mas||v.find(x=>/google/i.test(x.name))||v[0]||SS.getVoices().find(x=>/^pt/i.test(x.lang))||null}
 if(SS){pegaVoz();SS.onvoiceschanged=pegaVoz}
 function refFala(r){return(r||'').replace(/(\d+):(\d+)-(\d+)/,'$1, versículos $2 a $3').replace(/(\d+):(\d+)/,'$1, versículo $2')}
 function marcaBt(b,on){if(!b)return;b.classList.toggle('on',on);if(b.id==='ouvir')b.textContent=on?'⏹️':'🔊';else b.textContent=on?'⏹️ Parar':'🔊 Ouvir'}
 function pararFala(){if(SS)SS.cancel();marcaBt(falandoBt,false);falandoBt=null}
 function falar(t,b){if(!SS){toast('Seu celular não tem leitura em voz');return}
- if(falandoBt===b){pararFala();return}pararFala();
+ if(b&&falandoBt===b){pararFala();return}pararFala();
  const u=new SpeechSynthesisUtterance(t.replace(/\s+/g,' ').replace(/\.\.+/g,'.'));u.lang='pt-BR';if(vozBR)u.voice=vozBR;u.rate=.86;u.pitch=vozMasc?.82:.6;
  u.onend=u.onerror=()=>{if(falandoBt===b){marcaBt(b,false);falandoBt=null}};
  falandoBt=b;marcaBt(b,true);SS.speak(u)}
@@ -498,5 +505,13 @@ renderSurp();
 
 // pedir armazenamento persistente
 try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist().catch(()=>{})}).catch(()=>{})}}catch(e){}
+
+function nomeVoz(x){return x.name.replace(/\s*\(.*\)\s*/,'')+(/enhanced|aprimorad|premium/i.test(x.name)?' ✨':'')}
+function montaVozes(){const el=$('pf-voz');if(!el||!SS)return;const vs=SS.getVoices().filter(x=>/^pt/i.test(x.lang));const cur=store.get('pc_voz','');
+ if(!vs.length){el.innerHTML='<option>Nenhuma voz em português no celular</option>';el.disabled=true;return}el.disabled=false;
+ el.innerHTML='<option value="">Automática</option>'+vs.map(x=>`<option value="${esc(x.name)}"${x.name===cur?' selected':''}>${esc(nomeVoz(x))} · ${x.lang.replace('_','-')}</option>`).join('');}
+if(SS){const o=SS.onvoiceschanged;SS.onvoiceschanged=()=>{o&&o();montaVozes()}}
+$('pf-voz').onchange=e=>{store.set('pc_voz',e.target.value);pegaVoz();falar('Esta é a voz que vai ler os seus bilhetes.',null)};
+const _abre=abrePerfil;abrePerfil=function(p){_abre(p);montaVozes()};
 </script></body>
 </html>
