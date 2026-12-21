@@ -184,6 +184,11 @@ html.dark .hs-bar,html.dark .hs-nav .a{background:#2f261e}
 html.dark .hs-pags button{background:#241d17;border-color:#3a2f25}
 html.dark .pf-foto{border-color:#241d17;background-color:#2f261e}
 html.dark .toast{background:#f2e8da;color:#1b150f}
+
+.ouvir-bt{float:right;border:1.5px solid #e4d3bb;background:var(--bg);color:var(--brown);border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;margin:-4px -4px 6px 8px}
+.ouvir-bt.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+#ouvir.on{background:#fff;color:var(--ink)}
+html.dark .ouvir-bt{border-color:#3a2f25}html.dark .ouvir-bt.on{color:#1b150f}
 </style>
 </head>
 <body>
@@ -239,6 +244,7 @@ html.dark .toast{background:#f2e8da;color:#1b150f}
    <button class="b1" id="outro">🔄 Outro bilhete</button>
    <button class="b2" id="favbtn">🤍</button>
    <button class="b2" id="share">↗️</button>
+   <button class="b2" id="ouvir" aria-label="Ouvir">🔊</button>
   </div>
  </div>
 </div>
@@ -287,7 +293,8 @@ function devIdx(off){return ((HOJE+off)%DEV.length+DEV.length)%DEV.length}
 $('dia').onclick=()=>irPara('dev');
 function renderDev(){const x=DEV[devIdx(dvOff)];const dt=new Date();dt.setDate(dt.getDate()+dvOff);
  const lbl=dvOff===0?'Hoje':dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
- $('dv').innerHTML=`<small>📖 ${esc(lbl)}</small><h3>${esc(x.t)}</h3><q>${esc(x.v)}</q><div class="r">${esc(x.r)}</div><h4>Reflexão</h4><p>${esc(x.x)}</p><h4>Oração</h4><p class="or">${esc(x.o)}</p>`;
+ $('dv').innerHTML=`<button class="ouvir-bt" id="dv-ouvir" type="button">🔊 Ouvir</button><small>📖 ${esc(lbl)}</small><h3>${esc(x.t)}</h3><q>${esc(x.v)}</q><div class="r">${esc(x.r)}</div><h4>Reflexão</h4><p>${esc(x.x)}</p><h4>Oração</h4><p class="or">${esc(x.o)}</p>`;
+ $('dv-ouvir').onclick=()=>falar([x.t,x.v,refFala(x.r),'Reflexão.',x.x,'Oração.',x.o].join('. '),$('dv-ouvir'));
  $('dv-next').disabled=dvOff>=0;$('dv-hoje').disabled=dvOff===0}
 $('dv-prev').onclick=()=>{dvOff--;renderDev()};$('dv-next').onclick=()=>{if(dvOff<0){dvOff++;renderDev()}};$('dv-hoje').onclick=()=>{dvOff=0;renderDev()};
 
@@ -384,7 +391,8 @@ function renderHistList(){const L=hsLidas();$('hs-list').innerHTML=HIST.map((h,i
  $('hs-lista').style.display='';$('hs-ler').style.display='none'}
 function abrirHist(i,p){hsCur=i;hsPg=p;$('hs-lista').style.display='none';$('hs-ler').style.display='';renderHistPg()}
 function renderHistPg(){const h=HIST[hsCur],pg=h.p[hsPg],n=h.p.length;
- $('hs-card').innerHTML=`<small>${h.e} ${esc(h.n)} · Página ${hsPg+1} de ${n}</small><h3>${esc(pg.t)}</h3><div class="r">📖 ${esc(pg.r)}</div><p>${esc(pg.x)}</p><div class="hs-bar"><span style="width:${(hsPg+1)/n*100}%"></span></div>`;
+ $('hs-card').innerHTML=`<button class="ouvir-bt" id="hs-ouvir" type="button">🔊 Ouvir</button><small>${h.e} ${esc(h.n)} · Página ${hsPg+1} de ${n}</small><h3>${esc(pg.t)}</h3><div class="r">📖 ${esc(pg.r)}</div><p>${esc(pg.x)}</p><div class="hs-bar"><span style="width:${(hsPg+1)/n*100}%"></span></div>`;
+ pararFala();$('hs-ouvir').onclick=()=>falar(pg.t+'. '+pg.x,$('hs-ouvir'));
  $('hs-pags').innerHTML=h.p.map((_,k)=>`<button class="${k===hsPg?'on':''}" data-k="${k}">${k+1}</button>`).join('');
  document.querySelectorAll('#hs-pags button').forEach(b=>b.onclick=()=>{hsPg=+b.dataset.k;renderHistPg()});
  $('hs-prev').disabled=hsPg===0;$('hs-next').textContent=hsPg===n-1?'✓ Concluir':'Próxima →';
@@ -397,5 +405,22 @@ $('hs-back').onclick=renderHistList;
 function aplicaTema(t){const d=t==='dark';document.documentElement.classList.toggle('dark',d);$('tema').querySelector('span').textContent=d?'☀️':'🌙';$('tema').setAttribute('aria-label',d?'Modo claro':'Modo escuro');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#17130f':'#8a5a2b';const c=document.querySelector('meta[name=color-scheme]');if(c)c.content=d?'dark':'light'}
 aplicaTema(store.get('pc_tema','light'));
 $('tema').onclick=e=>{e.stopPropagation();const t=document.documentElement.classList.contains('dark')?'light':'dark';store.set('pc_tema',t);aplicaTema(t);toast(t==='dark'?'🌙 Modo escuro':'☀️ Modo claro')};
+
+// ouvir (voz do celular)
+const SS=window.speechSynthesis;let vozBR=null,falandoBt=null;
+function pegaVoz(){if(!SS)return;const v=SS.getVoices().filter(x=>/^pt(-|_)?BR/i.test(x.lang)||/portugu[eê]s.*brasil/i.test(x.name));vozBR=v.find(x=>/luciana/i.test(x.name))||v.find(x=>/google/i.test(x.name))||v.find(x=>/female|feminina|francisca|thalita/i.test(x.name))||v[0]||SS.getVoices().find(x=>/^pt/i.test(x.lang))||null}
+if(SS){pegaVoz();SS.onvoiceschanged=pegaVoz}
+function refFala(r){return(r||'').replace(/(\d+):(\d+)-(\d+)/,'$1, versículos $2 a $3').replace(/(\d+):(\d+)/,'$1, versículo $2')}
+function marcaBt(b,on){if(!b)return;b.classList.toggle('on',on);if(b.id==='ouvir')b.textContent=on?'⏹️':'🔊';else b.textContent=on?'⏹️ Parar':'🔊 Ouvir'}
+function pararFala(){if(SS)SS.cancel();marcaBt(falandoBt,false);falandoBt=null}
+function falar(t,b){if(!SS){toast('Seu celular não tem leitura em voz');return}
+ if(falandoBt===b){pararFala();return}pararFala();
+ const u=new SpeechSynthesisUtterance(t.replace(/\s+/g,' ').replace(/\.\.+/g,'.'));u.lang='pt-BR';if(vozBR)u.voice=vozBR;u.rate=.95;u.pitch=1;
+ u.onend=u.onerror=()=>{if(falandoBt===b){marcaBt(b,false);falandoBt=null}};
+ falandoBt=b;marcaBt(b,true);SS.speak(u)}
+$('ouvir').onclick=()=>{const c=SECS[atual.si].cats[atual.ci];const v=c.v[atual.j];falar(v[0]+(v[1]?'. '+refFala(v[1]):''),$('ouvir'))};
+['fechar','outro','dv-prev','dv-next','dv-hoje','hs-back','hs-prev','hs-next'].forEach(id=>{const e=$(id);if(e)e.addEventListener('click',pararFala,true)});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',pararFala,true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pararFala()});
 </script></body>
 </html>
