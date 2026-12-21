@@ -210,6 +210,7 @@ html.dark .surp.aberto .bt{color:#1b150f}
 .ov.surpresa .lab:after{content:" · bilhete de hoje";opacity:.85;text-transform:none;letter-spacing:0;font-weight:500}
 
 .pf input.pf-rec{margin-top:10px}
+#pf-rec::placeholder{opacity:.4!important}
 #hrec{word-break:break-word}#hrec.vazio-rec{font-style:italic;opacity:.8}
 </style>
 </head>
@@ -284,7 +285,7 @@ html.dark .surp.aberto .bt{color:#1b150f}
  <div class="pf-foto" id="pf-foto">🙂</div><small>Toque para escolher sua foto</small>
  <input type="file" id="pf-file" accept="image/*" hidden>
  <input type="text" id="pf-nome" placeholder="Seu nome" maxlength="24" autocomplete="given-name">
- <input type="text" id="pf-rec" class="pf-rec" placeholder="Seu recado (ex.: Deus é fiel 🙏)" maxlength="60" autocomplete="off">
+ <input type="text" id="pf-rec" class="pf-rec" placeholder="O que você está pensando?" maxlength="60" autocomplete="off">
  <button class="ok" id="pf-ok">Salvar</button>
  <button class="dep" id="pf-dep">Agora não</button>
 </div></div>
