@@ -459,15 +459,15 @@ aplicaTema(store.get('pc_tema','light'));
 $('tema').onclick=e=>{e.stopPropagation();const t=document.documentElement.classList.contains('dark')?'light':'dark';store.set('pc_tema',t);aplicaTema(t);toast(t==='dark'?'🌙 Modo escuro':'☀️ Modo claro')};
 
 // ouvir (voz do celular)
-const SS=window.speechSynthesis;let vozBR=null,falandoBt=null;
-function pegaVoz(){if(!SS)return;const v=SS.getVoices().filter(x=>/^pt(-|_)?BR/i.test(x.lang)||/portugu[eê]s.*brasil/i.test(x.name));vozBR=v.find(x=>/luciana/i.test(x.name))||v.find(x=>/google/i.test(x.name))||v.find(x=>/female|feminina|francisca|thalita/i.test(x.name))||v[0]||SS.getVoices().find(x=>/^pt/i.test(x.lang))||null}
+const SS=window.speechSynthesis;let vozBR=null,vozMasc=false,falandoBt=null;
+function pegaVoz(){if(!SS)return;const v=SS.getVoices().filter(x=>/^pt(-|_)?BR/i.test(x.lang)||/portugu[eê]s.*brasil/i.test(x.name));const mas=v.find(x=>/felipe/i.test(x.name))||v.find(x=>/antonio|ant[oô]nio|daniel|humberto|donato|valerio|fabio|julio|nicolau/i.test(x.name))||v.find(x=>/\bmale\b|masculin/i.test(x.name))||v.find(x=>/reed|grandpa|vov[oô]|rocko|eddy/i.test(x.name));vozMasc=!!mas;vozBR=mas||v.find(x=>/google/i.test(x.name))||v[0]||SS.getVoices().find(x=>/^pt/i.test(x.lang))||null}
 if(SS){pegaVoz();SS.onvoiceschanged=pegaVoz}
 function refFala(r){return(r||'').replace(/(\d+):(\d+)-(\d+)/,'$1, versículos $2 a $3').replace(/(\d+):(\d+)/,'$1, versículo $2')}
 function marcaBt(b,on){if(!b)return;b.classList.toggle('on',on);if(b.id==='ouvir')b.textContent=on?'⏹️':'🔊';else b.textContent=on?'⏹️ Parar':'🔊 Ouvir'}
 function pararFala(){if(SS)SS.cancel();marcaBt(falandoBt,false);falandoBt=null}
 function falar(t,b){if(!SS){toast('Seu celular não tem leitura em voz');return}
  if(falandoBt===b){pararFala();return}pararFala();
- const u=new SpeechSynthesisUtterance(t.replace(/\s+/g,' ').replace(/\.\.+/g,'.'));u.lang='pt-BR';if(vozBR)u.voice=vozBR;u.rate=.95;u.pitch=1;
+ const u=new SpeechSynthesisUtterance(t.replace(/\s+/g,' ').replace(/\.\.+/g,'.'));u.lang='pt-BR';if(vozBR)u.voice=vozBR;u.rate=.86;u.pitch=vozMasc?.82:.6;
  u.onend=u.onerror=()=>{if(falandoBt===b){marcaBt(b,false);falandoBt=null}};
  falandoBt=b;marcaBt(b,true);SS.speak(u)}
 $('ouvir').onclick=()=>{const c=SECS[atual.si].cats[atual.ci];const v=c.v[atual.j];falar(v[0]+(v[1]?'. '+refFala(v[1]):''),$('ouvir'))};
