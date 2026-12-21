@@ -24,8 +24,8 @@ html,body{height:100%}
 body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100%;
  background-image:radial-gradient(circle at 20% 0%,#fff6e8 0,transparent 55%),radial-gradient(circle at 100% 100%,#f0e2cc 0,transparent 50%)}
 .app{max-width:480px;margin:0 auto;min-height:100vh;padding:calc(18px + env(safe-area-inset-top)) 18px calc(92px + env(safe-area-inset-bottom));position:relative}
-.topo{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:rgba(138,90,43,.94);z-index:15;pointer-events:none}
-html.dark .topo{background:rgba(18,14,10,.94)}
+.topo{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:15;pointer-events:none}
+html.dark .topo{background:var(--bg)}
 header{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
 header img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 header h1{font-size:19px;font-weight:700;line-height:1.1}
