@@ -198,6 +198,12 @@ details{border-bottom:1px solid #eee2d2;padding:14px 4px}summary{font-weight:700
 .bn b{font-size:17px}
 .bn em{display:inline-block;background:#16a34a;color:#fff !important;padding:3px 10px;border-radius:20px;font-size:13px;letter-spacing:.03em}
 .bon-dica{text-align:center;font-size:13px;color:#8a7a6b;margin-top:4px}
+/* teste: bônus em grade 2x3 */
+.bonus{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;padding:0}
+.bonus .bn{flex:none}
+.bonus .bn div{padding:10px}
+.bonus .bn b{font-size:15px;line-height:1.25}
+.bon-dica{display:none}
 /* notificação de vendas — canto inferior esquerdo */
 .sale-pop{position:fixed;left:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),0px));z-index:44;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #eee2d2;border-radius:14px;box-shadow:0 12px 32px rgba(59,42,27,.20);padding:12px 36px 12px 14px;max-width:min(342px,calc(100vw - 32px));transform:translateX(calc(-100% - 28px));opacity:0;transition:transform .55s cubic-bezier(.22,.9,.32,1),opacity .4s ease;pointer-events:none}
 .sale-pop.on{transform:none;opacity:1;pointer-events:auto}
