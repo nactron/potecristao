@@ -198,12 +198,15 @@ details{border-bottom:1px solid #eee2d2;padding:14px 4px}summary{font-weight:700
 .bn b{font-size:17px}
 .bn em{display:inline-block;background:#16a34a;color:#fff !important;padding:3px 10px;border-radius:20px;font-size:13px;letter-spacing:.03em}
 .bon-dica{text-align:center;font-size:13px;color:#8a7a6b;margin-top:4px}
-/* teste: bônus em grade 2x3 */
-.bonus{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;padding:0}
-.bonus .bn{flex:none}
-.bonus .bn div{padding:10px}
-.bonus .bn b{font-size:15px;line-height:1.25}
+/* bônus: um embaixo do outro, aparecendo ao rolar */
+.bonus{display:flex !important;flex-direction:column;gap:16px;overflow:visible;padding:0;max-width:520px}
+.bonus .bn{flex:none;width:100%}
+.bonus .bn img{aspect-ratio:4/3}
+.bonus .bn div{padding:12px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bonus .bn b{font-size:17px;line-height:1.25;width:100%}
 .bon-dica{display:none}
+.bn.rv{opacity:0;transform:translateY(34px);transition:opacity .6s ease,transform .6s ease}
+.bn.rv.in{opacity:1;transform:none}
 /* notificação de vendas — canto inferior esquerdo */
 .sale-pop{position:fixed;left:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),0px));z-index:44;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #eee2d2;border-radius:14px;box-shadow:0 12px 32px rgba(59,42,27,.20);padding:12px 36px 12px 14px;max-width:min(342px,calc(100vw - 32px));transform:translateX(calc(-100% - 28px));opacity:0;transition:transform .55s cubic-bezier(.22,.9,.32,1),opacity .4s ease;pointer-events:none}
 .sale-pop.on{transform:none;opacity:1;pointer-events:auto}
@@ -566,4 +569,10 @@ function fire(){if(done)return;done=true;setTimeout(function(){sec.classList.add
 function chk(){if(done)return;var r=sec.getBoundingClientRect(),h=window.innerHeight||document.documentElement.clientHeight;if(r.top<h*0.8&&r.bottom>h*0.2)fire()}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fire();io.disconnect()}})},{threshold:.25});io.observe(sec)}
 addEventListener('scroll',chk,{passive:true});document.addEventListener('scroll',chk,{passive:true,capture:true});setInterval(chk,700);chk();
-document.getElementById('cores').addEventListener('click',hide);document.addEventListener('click',function(){if(sec.classList.contains('dim'))hide()});document.addEventListener('touchstart',function(){if(sec.classList.contains('dim'))hide()},{passive:true})})();</script></body></html>
+document.getElementById('cores').addEventListener('click',hide);document.addEventListener('click',function(){if(sec.classList.contains('dim'))hide()});document.addEventListener('touchstart',function(){if(sec.classList.contains('dim'))hide()},{passive:true})})();</script><script>
+(function(){var c=document.querySelectorAll(".bonus .bn");if(!("IntersectionObserver" in window))return;
+c.forEach(function(b){b.classList.add("rv")});
+var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}})},{threshold:.25});
+c.forEach(function(b){o.observe(b)});})();
+</script>
+</body></html>
