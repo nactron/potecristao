@@ -502,7 +502,7 @@ details{border-bottom:1px solid #eee2d2;padding:14px 4px}summary{font-weight:700
 <script>
 {
 const CHECKOUT={
- completo:{url:"https://checkout.wiven.com.br/checkout/cmxkwaxez3wj301olt290rgus?offer=YRW4CYP&code=direct",value:27.00,name:"Pote Cristão - Completo R$27 (Wiven)"}};
+ completo:{url:"https://pay.cakto.com.br/i6v6nq6",value:27.00,name:"Pote Cristão - Completo R$27 (Cakto)"}};
 document.querySelectorAll("[data-checkout]").forEach(a=>{const c=CHECKOUT[a.dataset.checkout];a.href=c.url;
  a.addEventListener("click",()=>{if(window.fbq)fbq("track","InitiateCheckout",{value:c.value,currency:"BRL",content_name:c.name})});});
 const E=[
