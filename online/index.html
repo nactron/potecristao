@@ -553,7 +553,7 @@ details{border-bottom:1px solid #eee2d2;padding:14px 4px}summary{font-weight:700
 <script>
 {
 const CHECKOUT={
- completo:{url:"https://checkout.wiven.com.br/checkout/cmxkwaxez3wj301olt290rgus?offer=YRW4CYP&code=direct",value:27.00,name:"Pote Cristão - Completo R$27 (Wiven)"},
+ completo:{url:"https://pay.cakto.com.br/i6v6nq6",value:27.00,name:"Pote Cristão - Completo R$27 (Cakto)"},
  basico:{url:"https://checkout.wiven.com.br/checkout/cmy7fornk0j9e01pw6d08qg1h?offer=E0VSP57&code=direct",value:19.90,name:"Pote Cristão - Básico R$19,90 (Wiven)"}};
 document.querySelectorAll("[data-checkout]").forEach(a=>{const c=CHECKOUT[a.dataset.checkout];if(a.closest("#caixa-preco")){a.href=c.url;}else{a.href="#caixa-preco";a.addEventListener("click",e=>{e.preventDefault();document.getElementById("caixa-preco").scrollIntoView({behavior:"smooth",block:"start"});});}});
 document.querySelectorAll(".app-price,.bn em,.bn s").forEach(el=>{el.classList.add("clicavel");el.addEventListener("click",()=>document.getElementById("caixa-preco").scrollIntoView({behavior:"smooth"}))});
